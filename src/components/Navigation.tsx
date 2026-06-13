@@ -1,9 +1,11 @@
 import { useState } from "react";
 
-const Navigation = () => {
-  const [isOpen, setIsOpen] = useState(false);
+type NavigationProps = {};
 
-  const scrollToSection = (sectionId) => {
+const Navigation = ({}: NavigationProps) => {
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+
+  const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
@@ -18,7 +20,7 @@ const Navigation = () => {
         <a
           href="#page-top"
           className="flex flex-col items-center py-4 px-3 lg:py-8"
-          onClick={(e) => {
+          onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
